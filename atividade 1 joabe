@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabelas de Temperatura — Exemplo Interativo</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4; /* cyan */
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#071027);color:#e6eef6;padding:24px}
+
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    header h1{font-size:20px;margin:0}
+    header p{color:var(--muted);margin:0;font-size:13px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .controls > *{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    input[type="number"]{width:110px}
+    .btn{cursor:pointer}
+
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    thead th{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;font-size:13px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    tbody td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:14px}
+    tbody tr:nth-child(even){background:rgba(255,255,255,0.01)}
+
+    .small{font-size:12px;color:var(--muted)}
+
+    .right{text-align:right}
+    .actions{display:flex;gap:6px}
+
+    @media(max-width:720px){
+      thead th:nth-child(4), tbody td:nth-child(4), thead th:nth-child(5), tbody td:nth-child(5){display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tabelas de Temperatura</h1>
+        <p class="small">Exemplo interativo: temperaturas em várias unidades, conversão e exportação.</p>
+      </div>
+      <div class="small">Formato: Celsius (°C), Fahrenheit (°F), Kelvin (K)</div>
+    </header>
+
+    <div class="card">
+      <div class="controls">
+        <select id="preset" title="Presets">
+          <option value="">— Presets de cidades —</option>
+          <option value="sul">Cidades do Sul (ex.)</option>
+          <option value="tropico">Região Tropical (ex.)</option>
+        </select>
+
+        <label class="small">Celsius
+          <input id="celsiusInput" type="number" step="0.1" placeholder="25.0" />
+        </label>
+
+        <label class="small">Cidade
+          <input id="cityInput" type="text" placeholder="Ex: Fortaleza" />
+        </label>
+
+        <button class="btn" id="addBtn">Adicionar</button>
+        <button class="btn" id="exportBtn">Exportar CSV</button>
+        <button class="btn" id="resetBtn">Resetar</button>
+      </div>
+
+      <div class="small">Clique nos cabeçalhos para ordenar. Valores atualizados automaticamente ao adicionar/editar.</div>
+
+      <table id="tempTable" aria-label="Tabela de temperaturas">
+        <thead>
+          <tr>
+            <th data-key="city">Cidade</th>
+            <th data-key="celsius">°C</th>
+            <th data-key="fahrenheit">°F</th>
+            <th data-key="kelvin">K</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Linhas serão ge
